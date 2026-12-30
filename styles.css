@@ -4,35 +4,81 @@ body {
   color: #222;
 }
 
+.hint {
+  color: #555;
+}
+
 .views {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
 }
 
 .view {
-  flex: 1;
-  min-height: 300px;
-  border: 2px dashed #888;
-  border-radius: 8px;
-  padding: 1rem;
+  flex: 0 1 240px;
   text-align: center;
 }
 
-.muscle {
+.view h2 {
+  margin: 0 0 0.5rem;
+}
+
+svg.body {
   display: block;
-  margin: 1rem auto 0;
-  min-width: 10rem;
-  padding: 1.5rem 2rem;
-  font-size: 1rem;
-  border: 2px solid #c0392b;
-  border-radius: 8px;
-  background: #fdecea;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* The neutral grey body. */
+.silhouette {
+  fill: #d3d6da;
+  stroke: #9aa0a6;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.silhouette .detail {
+  fill: none;
+}
+
+/* Muscle shapes. */
+.muscle {
+  fill: #b5bac1;
+  stroke: #80868d;
+  stroke-width: 1;
+  transition: fill 0.15s;
+}
+
+.muscle[data-muscle] {
   cursor: pointer;
 }
 
-.muscle:hover,
-.muscle:focus {
-  background: #f9d0cb;
+.muscle[data-muscle]:hover {
+  fill: #f2a097;
+}
+
+.muscle[data-muscle]:focus {
+  outline: none;
+}
+
+.muscle[data-muscle]:focus-visible {
+  stroke: #1a5fd0;
+  stroke-width: 3;
+}
+
+.muscle.selected,
+.muscle.selected:hover {
+  fill: #d9483b;
+  stroke: #8f2219;
+}
+
+/* A shape whose group is not clickable in this view looks like plain body. */
+.muscle.inactive {
+  fill: #d3d6da;
+  stroke: #9aa0a6;
 }
 
 #results {

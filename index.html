@@ -8,12 +8,69 @@
 </head>
 <body>
   <h1>Build it</h1>
+  <p class="hint">Click a muscle to see its exercises.</p>
   <main class="views">
+    <!--
+      Each view is one inline SVG. Grey shapes are the body; shapes with data-muscle are the
+      muscle groups. app.js removes data-muscle from any shape whose group is not allowed in
+      that view by the "views" field in data/exercises.json, so it cannot be clicked.
+      Shapes on the viewer's right are mirrors of the left ones: matrix(-1 0 0 1 200 0).
+    -->
     <section class="view" id="view-front" data-view="front" aria-label="Front view">
       <h2>Front</h2>
+      <svg class="body" viewBox="0 0 200 460" xmlns="http://www.w3.org/2000/svg">
+        <g class="silhouette">
+          <ellipse cx="100" cy="36" rx="21" ry="26"/>
+          <rect x="89" y="56" width="22" height="24" rx="6"/>
+          <path d="M62 78 C80 71 120 71 138 78 C150 82 156 92 156 104 L150 170 C148 200 146 220 150 240 L50 240 C54 220 52 200 50 170 L44 104 C44 92 50 82 62 78 Z"/>
+          <path d="M50 84 C36 88 30 100 30 116 L26 170 L19 240 L33 242 L42 172 L52 122 Z"/>
+          <path d="M50 84 C36 88 30 100 30 116 L26 170 L19 240 L33 242 L42 172 L52 122 Z" transform="matrix(-1 0 0 1 200 0)"/>
+          <ellipse cx="25" cy="253" rx="8" ry="13"/>
+          <ellipse cx="175" cy="253" rx="8" ry="13"/>
+          <path d="M52 236 L99 236 L97 270 L93 340 L90 420 L72 420 L68 345 L56 290 Z"/>
+          <path d="M52 236 L99 236 L97 270 L93 340 L90 420 L72 420 L68 345 L56 290 Z" transform="matrix(-1 0 0 1 200 0)"/>
+          <ellipse cx="80" cy="428" rx="13" ry="7"/>
+          <ellipse cx="120" cy="428" rx="13" ry="7"/>
+        </g>
+        <path id="front-chest-1" class="muscle" data-muscle="chest" d="M98 92 L98 128 C86 134 72 132 64 122 C60 110 63 98 72 92 C82 87 91 88 98 92 Z"/>
+        <path id="front-chest-2" class="muscle" data-muscle="chest" d="M98 92 L98 128 C86 134 72 132 64 122 C60 110 63 98 72 92 C82 87 91 88 98 92 Z" transform="matrix(-1 0 0 1 200 0)"/>
+        <ellipse id="front-biceps-1" class="muscle" data-muscle="biceps" cx="38" cy="134" rx="7" ry="25" transform="rotate(6 38 134)"/>
+        <ellipse id="front-biceps-2" class="muscle" data-muscle="biceps" cx="162" cy="134" rx="7" ry="25" transform="rotate(-6 162 134)"/>
+        <rect id="front-abs-1" class="muscle" data-muscle="abs" x="84" y="140" width="15" height="20" rx="4"/>
+        <rect id="front-abs-2" class="muscle" data-muscle="abs" x="101" y="140" width="15" height="20" rx="4"/>
+        <rect id="front-abs-3" class="muscle" data-muscle="abs" x="84" y="163" width="15" height="20" rx="4"/>
+        <rect id="front-abs-4" class="muscle" data-muscle="abs" x="101" y="163" width="15" height="20" rx="4"/>
+        <rect id="front-abs-5" class="muscle" data-muscle="abs" x="84" y="186" width="15" height="22" rx="4"/>
+        <rect id="front-abs-6" class="muscle" data-muscle="abs" x="101" y="186" width="15" height="22" rx="4"/>
+        <ellipse id="front-legs-1" class="muscle" data-muscle="legs" cx="77" cy="290" rx="14" ry="40"/>
+        <ellipse id="front-legs-2" class="muscle" data-muscle="legs" cx="123" cy="290" rx="14" ry="40"/>
+      </svg>
     </section>
     <section class="view" id="view-back" data-view="back" aria-label="Back view">
       <h2>Back</h2>
+      <svg class="body" viewBox="0 0 200 460" xmlns="http://www.w3.org/2000/svg">
+        <g class="silhouette">
+          <ellipse cx="100" cy="36" rx="21" ry="26"/>
+          <rect x="89" y="56" width="22" height="24" rx="6"/>
+          <path d="M62 78 C80 71 120 71 138 78 C150 82 156 92 156 104 L150 170 C148 200 146 220 150 240 L50 240 C54 220 52 200 50 170 L44 104 C44 92 50 82 62 78 Z"/>
+          <path d="M50 84 C36 88 30 100 30 116 L26 170 L19 240 L33 242 L42 172 L52 122 Z"/>
+          <path d="M50 84 C36 88 30 100 30 116 L26 170 L19 240 L33 242 L42 172 L52 122 Z" transform="matrix(-1 0 0 1 200 0)"/>
+          <ellipse cx="25" cy="253" rx="8" ry="13"/>
+          <ellipse cx="175" cy="253" rx="8" ry="13"/>
+          <path d="M52 236 L99 236 L97 270 L93 340 L90 420 L72 420 L68 345 L56 290 Z"/>
+          <path d="M52 236 L99 236 L97 270 L93 340 L90 420 L72 420 L68 345 L56 290 Z" transform="matrix(-1 0 0 1 200 0)"/>
+          <ellipse cx="80" cy="428" rx="13" ry="7"/>
+          <ellipse cx="120" cy="428" rx="13" ry="7"/>
+          <path class="detail" d="M100 222 L100 262"/>
+        </g>
+        <path id="back-back-1" class="muscle" data-muscle="back" d="M98 88 L98 150 C86 158 72 160 62 150 C57 130 57 106 63 94 C74 87 88 85 98 88 Z"/>
+        <path id="back-back-2" class="muscle" data-muscle="back" d="M98 88 L98 150 C86 158 72 160 62 150 C57 130 57 106 63 94 C74 87 88 85 98 88 Z" transform="matrix(-1 0 0 1 200 0)"/>
+        <rect id="back-back-3" class="muscle" data-muscle="back" x="80" y="162" width="40" height="44" rx="12"/>
+        <ellipse id="back-triceps-1" class="muscle" data-muscle="triceps" cx="38" cy="134" rx="7" ry="25" transform="rotate(6 38 134)"/>
+        <ellipse id="back-triceps-2" class="muscle" data-muscle="triceps" cx="162" cy="134" rx="7" ry="25" transform="rotate(-6 162 134)"/>
+        <ellipse id="back-legs-1" class="muscle" data-muscle="legs" cx="77" cy="300" rx="14" ry="36"/>
+        <ellipse id="back-legs-2" class="muscle" data-muscle="legs" cx="123" cy="300" rx="14" ry="36"/>
+      </svg>
     </section>
   </main>
   <section id="results" aria-live="polite">
