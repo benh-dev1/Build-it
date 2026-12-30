@@ -1,0 +1,13 @@
+{
+  "front": {
+    "chest": ["bench-press", "incline-dumbbell-press", "machine-chest-press"],
+    "biceps": ["seated-dumbbell-curl", "barbell-curl", "dumbbell-hammer-curl"],
+    "abs": ["crunches", "russian-twist", "plank"],
+    "legs": ["machine-leg-extension", "squat", "lunges"]
+  },
+  "back": {
+    "back": ["lat-pulldown", "barbell-row", "back-extension"],
+    "triceps": ["cable-pushdown-v-bar", "overhead-dumbbell-triceps-extension", "close-grip-bench-press"],
+    "legs": ["machine-leg-extension", "squat", "lunges"]
+  }
+}
