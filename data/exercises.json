@@ -1,11 +1,57 @@
 {
   "groups": {
     "back": {
-      "displayName": "גב",
+      "displayName": "Back",
+      "views": ["back"],
       "exercises": [
-        { "id": "lat-pulldown", "name": "פולי עליון", "level": "beginner" },
-        { "id": "barbell-row", "name": "חתירה עם מוט", "level": "advanced" },
-        { "id": "back-extension", "name": "פשיטת גב", "level": "beginner" }
+        { "id": "lat-pulldown", "name": "Lat pulldown", "level": "beginner" },
+        { "id": "barbell-row", "name": "Barbell row", "level": "advanced" },
+        { "id": "back-extension", "name": "Back extension", "level": "beginner" }
+      ]
+    },
+    "legs": {
+      "displayName": "Legs",
+      "views": ["front",  "back"],
+      "exercises": [
+        { "id": "machine-leg-extension", "name": "Machine leg extension", "level": "beginner" },
+        { "id": "squat", "name": "Squat", "level": "advanced" },
+        { "id": "lunges", "name": "Lunges", "level": "beginner" }
+      ]
+    },
+    "chest": {
+      "displayName": "Chest",
+      "views": ["front"],
+      "exercises": [
+        { "id": "bench-press", "name": "Bench press", "level": "advanced" },
+        { "id": "incline-dumbbell-press", "name": "Incline dumbbell press", "level": "advanced" },
+        { "id": "machine-chest-press", "name": "Machine chest press", "level": "beginner" }
+      ]
+    },
+    "biceps": {
+      "displayName": "Biceps",
+      "views": ["front"],
+      "exercises": [
+        { "id": "seated-dumbbell-curl", "name": "Seated dumbbell curl", "level": "beginner" },
+        { "id": "barbell-curl", "name": "Barbell curl", "level": "advanced" },
+        { "id": "dumbbell-hammer-curl", "name": "Dumbbell hammer curl", "level": "beginner" }
+      ]
+    },
+    "triceps": {
+      "displayName": "Triceps",
+      "views": ["back"],
+      "exercises": [
+        { "id": "cable-pushdown-v-bar", "name": "Cable pushdown with V-bar", "level": "beginner" },
+        { "id": "overhead-dumbbell-triceps-extension", "name": "Overhead dumbbell triceps extension", "level": "advanced" },
+        { "id": "close-grip-bench-press", "name": "Close-grip bench press", "level": "advanced" }
+      ]
+    },
+    "abs": {
+      "displayName": "Abs",
+      "views": ["front"],
+      "exercises": [
+        { "id": "crunches", "name": "Crunches", "level": "beginner" },
+        { "id": "russian-twist", "name": "Russian twist", "level": "advanced" },
+        { "id": "plank", "name": "Plank", "level": "beginner" }
       ]
     }
   }

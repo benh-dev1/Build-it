@@ -6,6 +6,7 @@
   const message = document.getElementById('message');
   const list = document.getElementById('exercise-list');
   let ready = false;
+  let loadError = null; // message shown when the data failed to load
 
   function showMessage(text, isError) {
     list.replaceChildren();
@@ -14,6 +15,10 @@
   }
 
   function showExercises(group) {
+    if (loadError) {
+      showMessage(loadError, true);
+      return;
+    }
     if (!ready) {
       showMessage('Exercise data is not loaded yet. Please try again in a moment.', true);
       return;
@@ -39,7 +44,6 @@
       name.textContent = ex.name;
       const level = document.createElement('span');
       level.className = 'level';
-      level.dir = 'ltr';
       level.textContent = ' (' + ex.level + ')';
       li.append(name, level);
       return li;
@@ -62,6 +66,7 @@
       ready = true;
     })
     .catch(function (err) {
-      showMessage('Could not load exercise data (' + err.message + ').', true);
+      loadError = 'Could not load exercise data (' + err.message + ').';
+      showMessage(loadError, true);
     });
 })();
