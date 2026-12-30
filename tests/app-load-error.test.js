@@ -12,19 +12,25 @@ const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'exercises.json'
 function fakeElement(dataset = {}) {
   const listeners = {};
   const classes = new Set();
+  const attributes = {};
   return {
     dataset,
     textContent: '',
     children: [],
     classList: {
+      add(name) { classes.add(name); },
       toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       remove(name) { classes.delete(name); },
       contains(name) { return classes.has(name); },
     },
+    setAttribute(name, value) { attributes[name] = String(value); },
+    getAttribute(name) { return name in attributes ? attributes[name] : null; },
+    removeAttribute(name) { delete attributes[name]; },
     replaceChildren(...kids) { this.children = kids; },
     append(...kids) { this.children.push(...kids); },
-    addEventListener(type, fn) { listeners[type] = fn; },
-    click() { listeners.click(); },
+    addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+    click() { (listeners.click || []).forEach((fn) => fn({ type: 'click' })); },
+    key(key) { (listeners.keydown || []).forEach((fn) => fn({ type: 'keydown', key, preventDefault() {} })); },
   };
 }
 
@@ -32,10 +38,19 @@ function fakeElement(dataset = {}) {
 function startApp(fetchImpl) {
   const message = fakeElement();
   const list = fakeElement();
+  // One muscle shape of the back group, inside the back view of the drawing.
   const backButton = fakeElement({ muscle: 'back' });
+  const backView = fakeElement({ view: 'back' });
+  backView.querySelectorAll = (selector) => {
+    if (selector === '[data-muscle]') return [backButton];
+    throw new Error('unexpected selector ' + selector);
+  };
   const document = {
     getElementById(id) { return { message, 'exercise-list': list }[id]; },
-    querySelectorAll() { return [backButton]; },
+    querySelectorAll(selector) {
+      if (selector === '[data-view]') return [backView];
+      throw new Error('unexpected selector ' + selector);
+    },
     createElement() { return fakeElement(); },
   };
   const window = { Exercises: require('../exercises.js') };
@@ -89,4 +104,14 @@ test('when the data loads, clicking back lists its 3 exercises', async () => {
   assert.strictEqual(message.textContent, '');
   assert.deepStrictEqual(list.children.map((li) => li.dataset.exercise),
     ['lat-pulldown', 'barbell-row', 'back-extension']);
+});
+
+test('when the data fails to load, pressing Enter on a muscle shows the load error too', async () => {
+  const { message, list, backButton } = startApp(() => Promise.resolve({ ok: false, status: 500 }));
+  await flush();
+  backButton.key('Enter');
+  assert.strictEqual(message.textContent, 'Could not load exercise data (HTTP 500).');
+  assert.ok(message.classList.contains('error'));
+  assert.strictEqual(list.children.length, 0);
+  assert.ok(!backButton.classList.contains('selected'), 'a failed click does not highlight the muscle');
 });
