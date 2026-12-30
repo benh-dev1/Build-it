@@ -50,11 +50,31 @@
     }));
   }
 
-  document.querySelectorAll('[data-muscle]').forEach(function (el) {
+  function wireArea(el) {
     el.addEventListener('click', function () {
       showExercises(el.dataset.muscle);
     });
-  });
+  }
+
+  // Add one placeholder click area per muscle group to each view box (data-view="front" / "back").
+  // Which groups go in which box comes from the "views" field in data/exercises.json.
+  function renderAreas(data) {
+    const areas = window.Exercises.getViewAreas();
+    document.querySelectorAll('[data-view]').forEach(function (box) {
+      (areas[box.dataset.view] || []).forEach(function (group) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'muscle';
+        button.dataset.muscle = group;
+        button.textContent = data.groups[group].displayName || group;
+        wireArea(button);
+        box.appendChild(button);
+      });
+    });
+  }
+
+  // Click areas already in the page (if any) also work.
+  document.querySelectorAll('[data-muscle]').forEach(wireArea);
 
   fetch(DATA_URL)
     .then(function (res) {
@@ -63,6 +83,7 @@
     })
     .then(function (data) {
       window.Exercises.setData(data);
+      renderAreas(data);
       ready = true;
     })
     .catch(function (err) {
