@@ -1,0 +1,52 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 2rem;
+  color: #222;
+}
+
+.views {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.view {
+  flex: 1;
+  min-height: 300px;
+  border: 2px dashed #888;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.muscle {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  font-size: 1rem;
+  border: 2px solid #c0392b;
+  border-radius: 8px;
+  background: #fdecea;
+  cursor: pointer;
+}
+
+.muscle:hover,
+.muscle:focus {
+  background: #f9d0cb;
+}
+
+#results {
+  margin-top: 2rem;
+}
+
+.message.error {
+  color: #b00020;
+  font-weight: bold;
+}
+
+.exercise-list li {
+  margin: 0.25rem 0;
+}
+
+.level {
+  color: #555;
+  font-size: 0.9em;
+}

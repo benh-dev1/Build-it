@@ -1,0 +1,12 @@
+{
+  "groups": {
+    "back": {
+      "displayName": "גב",
+      "exercises": [
+        { "id": "lat-pulldown", "name": "פולי עליון", "level": "beginner" },
+        { "id": "barbell-row", "name": "חתירה עם מוט", "level": "advanced" },
+        { "id": "back-extension", "name": "פשיטת גב", "level": "beginner" }
+      ]
+    }
+  }
+}
