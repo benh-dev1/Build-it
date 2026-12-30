@@ -11,9 +11,9 @@ test.beforeEach(() => setData(data));
 
 test('getExercises("back") returns exactly the 3 back exercises', () => {
   assert.deepStrictEqual(getExercises('back'), [
-    { id: 'lat-pulldown', name: 'פולי עליון', level: 'beginner' },
-    { id: 'barbell-row', name: 'חתירה עם מוט', level: 'advanced' },
-    { id: 'back-extension', name: 'פשיטת גב', level: 'beginner' },
+    { id: 'lat-pulldown', name: 'Lat pulldown', level: 'beginner' },
+    { id: 'barbell-row', name: 'Barbell row', level: 'advanced' },
+    { id: 'back-extension', name: 'Back extension', level: 'beginner' },
   ]);
 });
 
