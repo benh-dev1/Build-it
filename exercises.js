@@ -24,7 +24,27 @@
     return groups[group].exercises.slice();
   }
 
-  const api = { setData, getExercises };
+  // Return which muscle groups get a click area in each view, from each group's "views" field.
+  // Example: { front: ['legs', 'chest', 'biceps', 'abs'], back: ['back', 'legs', 'triceps'] }.
+  function getViewAreas() {
+    if (!loadedData) {
+      throw new Error('Exercise data is not loaded yet.');
+    }
+    const areas = {};
+    for (const [group, info] of Object.entries(loadedData.groups)) {
+      const views = info && info.views;
+      if (!Array.isArray(views) || views.length === 0 || !views.every((v) => typeof v === 'string')) {
+        throw new Error('Invalid exercise data: group "' + group + '" needs a "views" list.');
+      }
+      for (const view of views) {
+        if (!areas[view]) areas[view] = [];
+        if (!areas[view].includes(group)) areas[view].push(group);
+      }
+    }
+    return areas;
+  }
+
+  const api = { setData, getExercises, getViewAreas };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;

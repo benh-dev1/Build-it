@@ -19,7 +19,9 @@ body {
 }
 
 .muscle {
-  margin-top: 2rem;
+  display: block;
+  margin: 1rem auto 0;
+  min-width: 10rem;
   padding: 1.5rem 2rem;
   font-size: 1rem;
   border: 2px solid #c0392b;
