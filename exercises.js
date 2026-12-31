@@ -4,6 +4,9 @@
 
   let loadedData = null;
 
+  // The only views the app draws.
+  const ALLOWED_VIEWS = ['front', 'back'];
+
   // Store the parsed contents of data/exercises.json.
   function setData(data) {
     if (!data || typeof data !== 'object' || !data.groups || typeof data.groups !== 'object') {
@@ -37,6 +40,10 @@
         throw new Error('Invalid exercise data: group "' + group + '" needs a "views" list.');
       }
       for (const view of views) {
+        if (!ALLOWED_VIEWS.includes(view)) {
+          throw new Error('Invalid exercise data: group "' + group + '" has unknown view "' + view +
+            '". Allowed views: ' + ALLOWED_VIEWS.join(', ') + '.');
+        }
         if (!areas[view]) areas[view] = [];
         if (!areas[view].includes(group)) areas[view].push(group);
       }
