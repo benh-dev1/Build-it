@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const DATA_URL = '/data/exercises.json'; // relative: the site is served under /Build-it/
+  const DATA_URL = 'data/exercises.json'; // relative: the site is served under /Build-it/
   const message = document.getElementById('message');
   const list = document.getElementById('exercise-list');
   let ready = false;

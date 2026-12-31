@@ -40,4 +40,6 @@ test('app uses only relative paths (site is served under /Build-it/)', () => {
   const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(refs.length > 0);
   for (const ref of refs) assert.ok(!ref.startsWith('/'), `absolute path in index.html: ${ref}`);
+  assert.ok(app.includes("'data/exercises.json'"));
+  assert.ok(!app.includes("'/data/exercises.json'"));
 });
