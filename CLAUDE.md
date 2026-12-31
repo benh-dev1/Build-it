@@ -42,6 +42,13 @@
 - Never touch `.github/` without approval.
 - Never weaken, skip or delete existing tests. Adding new test files is allowed.
 - Never merge or push to `main`. Every change goes on a separate branch with a PR.
+  - Exception: the build-it-prod-guard rollback may merge a revert PR to `main` only when all of these are true:
+    - The branch is named exactly `revert/pr-<N>`, where N is the merged PR that broke production.
+    - The PR body contains `<!-- islo:build-it-prod-guard -->`.
+    - Both CI checks, `test` and `click-check`, passed on the PR.
+    - The PR is a clean `git revert` of that PR's merge commit, with no other changes.
+    - Tests that the broken PR added may be removed by the revert. No other test may change.
+  - Any other agent or PR: the rule above still applies, with no exceptions.
 - Never add a framework, library or package without approval.
 - Never print secrets, keys or tokens.
 
